@@ -1,0 +1,3 @@
+# Workers hand the Lead source keys; code turns them into search results
+
+In the Orchestrated system a Worker ends by naming the source keys it found useful, and code gives the Lead the text of those sources from the Worker's Evidence as `search_result` blocks, so the Lead cites tool output exactly as the single agent does (ADR 0003). Handing over the Worker's reply text was rejected because model-written numbers would reach the Lead, and passing its cited blocks on was rejected because the API refuses citations in user content. The `delegate` tool lives only inside the agent, so the MCP tool list stays the three tools. The system ships only if a rule fixed in advance says it beats the single agent on the Tuning split.

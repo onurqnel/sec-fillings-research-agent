@@ -1,0 +1,3 @@
+# The model decides the Outcome; code owns the decline categories and texts
+
+Whether a question is advice, a forecast, outside the Filings or about a company that isn't Covered is decided by the model in the same tool loop that answers it; code supplies the fixed decline texts, the category list and the uncovered-company signal. A classifier call before the loop would add a call's latency and cost, and the loop would still need to offer cited facts. Keyword rules break on wording such as "should Boeing have disclosed" and on judgments grounded in the Filings, such as "is 3M capital-intensive", which are in scope. The CI gate catches a missed Decline on the Smoke set.

@@ -1,0 +1,3 @@
+# The only fine-tuning is a LoRA adapter on the open embedding model
+
+No Claude model of the 5.5 tier can be fine-tuned, and an open-weight answering model would lose built-in Citations (ADR 0003), so the one place training can help is retrieval: a LoRA adapter on `bge-small-en-v1.5`, trained on questions a model writes for Corpus Passages. Every Passage on an Evidence page of the 150 questions is left out of training, so neither split's numbers are contaminated, and the adapter ships only if it beats the shipped search mode on recall@5 over the Tuning split. It is merged and exported to ONNX, so the service loads it through fastembed and gains no training dependency.

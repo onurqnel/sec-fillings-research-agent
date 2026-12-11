@@ -1,0 +1,3 @@
+# Follow-up questions carry History as plain context; it is never Evidence
+
+A follow-up such as "and in fiscal 2021?" needs the earlier turns, so the caller sends them as History and `ask` puts them into the question as plain text, labelled as context. Each ask stays one Run that retrieves its own Evidence, so a figure carried over from History without being retrieved again fails the number check, and the grounding guarantee holds across turns. A server-side conversation store was rejected: it would keep user data, need a retention policy and stretch Evidence across Runs, which changes what AC-19 means. MCP clients need none of this, because they hold the conversation themselves.

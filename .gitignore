@@ -1,0 +1,11 @@
+# FinanceBench files: licence forbids committing them (AC-17)
+/data/
+
+# Secrets live only in the environment
+.env
+
+# Python and tooling
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/

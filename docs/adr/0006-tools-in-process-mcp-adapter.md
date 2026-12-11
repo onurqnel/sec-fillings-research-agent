@@ -1,0 +1,3 @@
+# The agent calls its tools in process; MCP is a second adapter over the same tools
+
+The proposal has the agent reach data only through the MCP server, but going through MCP adds async plumbing and a hop per call, and its results would still have to be turned back into `search_result` blocks for built-in Citations (ADR 0003). So the agent calls the tool functions directly, and the MCP server is a second adapter over the same tool definitions, which keeps the tool list and input schemas identical for MCP clients (AC-33). The API's MCP connector was rejected too: it needs a public URL even in CI and returns MCP result blocks, not `search_result`, so there would be no built-in Citations.
